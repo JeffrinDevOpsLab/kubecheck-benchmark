@@ -1,31 +1,55 @@
-# AI Review Benchmarks
+# KubeCheck
 
-**Build a system for comparing AI pull request reviewers, then use it to run as many distinct reviewers as you can on the same changes.** We give you a Python application, eight review cases, and a way to deploy the application to AWS. You own the experiment: how to add a reviewer, what each reviewer sees, how to capture its first response, and how to decide whether a finding is right.
+KubeCheck compares AI pull request reviewers on eight changes to Proofline's report service and four Kubernetes routing changes. It pairs each grade with the original review, the code revision and a reproducible check.
 
-At Proofline, a useful review helps an engineer decide what to change before shipping. A reviewer might catch a real bug, warn about a problem the code already handles, or correctly say that it needs deployment information to tell. We want to see whether your benchmark can distinguish those outcomes. This challenge is especially suited to software engineering intern candidates. You can find our internship, founding engineering role, and application instructions on the [Proofline careers page](https://proofline.sh/careers/).
+**Current status** · All eight application patches have been replayed locally. The Kind baseline and four routing changes produced the expected outcomes. External reviews and AWS deployment are pending.
 
-## What we look for
+[Run the benchmark](docs/START-HERE.md) · [Architecture](docs/architecture.md) · [Local evidence](docs/LOCAL.md) · [Review results](reports/RESULTS.md) · [Original challenge](docs/challenge.md)
 
-| What matters | What to show in your submission |
+## What does the reviewer need to catch?
+
+In K1 the Service changes from `backend` to `orders`, while the client still calls `backend`. The server responds directly, but DNS lookup fails three times. In K4 both sides change together and all three requests succeed. This pair tests whether a reviewer follows a reference across files and recognizes a safe rename.
+
+[Compare the broken route](scenarios/kubernetes/K1/route.json) with [the corrected client](scenarios/kubernetes/K4/client.json).
+
+## Run locally
+
+On Windows, run `pwsh -File scripts/check.ps1` from the repository root. It runs the Go and Python checks, replays the eight changes, builds the CLI, refreshes the reports, previews reviewer batches and validates local links. It reads existing Kind logs. Follow the [live verification guide](docs/START-HERE.md) to generate new logs.
+
+From the repository root with Go 1.22+, Python 3.10+ and Git installed, run the following commands. These checks require no cloud credentials.
+
+```sh
+go test ./...
+go vet ./...
+python -B -m unittest discover -s tests
+python -B tests/replay.py
+go run ./cmd/kubecheck report
+```
+
+Open [the HTML dashboard](reports/dashboard.html) locally. The [CSV ledger](reports/runs.csv) holds the review records. Pending cells stay out of the metrics.
+
+## Project map
+
+| Path | Purpose |
 | --- | --- |
-| **A benchmark another engineer can operate** | Show how to add the next provider, run the same cases, recover from an interrupted run, and trace a score back to the original review. Include the commands you actually used. |
-| **Breadth of real reviews** | Start with two providers to prove the workflow, then add as many distinct reviewers as your free allowances permit. Show a provider-by-case table with completed reviews, quota stops, errors, and unattempted cases. An integration counts toward provider coverage once you have an actual review from it. |
-| **A fair experiment** | Decide what earns credit before reading the output. Pin the code, settings, and deployment context. Explain how you kept answer keys, prior reviews, and other providers’ comments out of each run. Show how you checked one disputed or surprising finding. |
-| **Working knowledge of the systems** | Trace one commit from a GitHub PR through CI, deployment to your AWS account, and a verified invocation. Link the evidence for each step. Explain which facts came from the live deployment and which came from a supplied case snapshot. |
+| `cmd/kubecheck` | CLI entry point |
+| `internal/benchmark` | Ledger validation, coverage and evidence checksums |
+| `internal/collector` | GitHub review selection and capture |
+| `internal/kubernetes`, `scenarios/kubernetes` | Manifest generator and five reproducible configurations |
+| `internal/scoring`, `internal/database`, `internal/reporting` | Matched-case metrics, SQLite cache and dashboard |
+| `scripts` | Prepare isolated branches, run reviewer batches and verify Kind routing |
+| `tests`, `evidence`, `reports` | Replays, observations and comparison outputs |
+| `cases`, `aws`, `migrations` | Proofline starter assets |
 
-## Run the experiment
+The original Python service remains at the repository root for compatibility with the supplied AWS and CI workflows. Keep the working repository private because it contains the scoring key.
 
-1. **Make a private working copy.** Use **Use this template → Create a new repository → Private** and copy the default branch. Build the benchmark in that repository. Run the report service once, then inspect a proposed change and decide how you would establish its effect. [Application guide](docs/report-service.md) · [Eight review cases](cases/README.md)
-2. **Set the protocol and isolate the inputs.** Choose the common batch, review window, and scoring rules before the first run. Keep each provider’s review repository separate from your harness, results, and graders’ notes. If a provider can search old PRs or learn across repositories, record what you could control. If you use some cases to tune the system, reserve fresh cases for evaluation and identify any you already used. [Experiment guide](docs/experiment.md)
-3. **Run CI and deploy the sample.** The starter includes PR checks and a manually triggered GitHub Actions deployment. Deploy a known revision, verify the report it delivered, save the workflow link and receipt, then delete the stack. Use that experience to decide how your benchmark will pin, collect, and replay evidence. [AWS deployment](docs/aws.md) · [GitHub Actions setup](docs/github-aws.md)
-4. **Expand coverage and report the denominators.** Five reviewers completing eight cases gives 40 provider–case observations on eight changes. Rerunning a pair measures variability. Report distinct providers, distinct cases, completed pairs, and repeats separately. Compare providers on their shared cases and show the whole table so readers can see what is missing.
+## Build options
 
-## Aim for $0 out of pocket
+Use `make build`, `make verify` and `make report` for the local workflow. The container packages only the Go CLI. It excludes evidence, credentials and the Git repository.
 
-Eligible new AWS customers get $100 in signup credits and can earn up to $100 more. Select the Free plan if eligible, check your balance and service availability, and tear down the deployment after collecting your receipt. Private GitHub repositories can use their plan’s included Actions allowance. Check the remaining allowance before scheduling a batch. [AWS Free Tier](https://aws.amazon.com/free/) · [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+```sh
+docker build -t kubecheck:submission .
+docker run --rm kubecheck:submission cases
+```
 
-Many reviewers offer free reviews, credits, or trials. Greptile lists a free Starter credit allowance, CodeRabbit offers a trial, and Proofline offers hosted review credit. Look for other reviewers too. Verify that the offer covers full reviews on **private** PRs, check expiry and automatic billing, and stop at the free limit. A $0 run is achievable within eligible allowances. Record any limit you hit so the next person can plan their run. [Greptile plans](https://www.greptile.com/pricing) · [CodeRabbit plans](https://www.coderabbit.ai/pricing) · [Proofline plans](https://proofline.sh/pricing/)
-
-## Submit your work
-
-Open a PR in your private working repository with your benchmark code, rerun instructions, coverage table, and a short report. Pick one result and take us from the commit and original review comment to the behavior you verified and the score you assigned. Explain one limitation that could change your conclusion. Give the hiring team read access to the PR and its evidence, and share the link through the application route for your role. [Proofline careers](https://proofline.sh/careers/)
+See the [experiment protocol](docs/START-HERE.md) for the review window, manual grading rules, provider configuration and deployment instructions.

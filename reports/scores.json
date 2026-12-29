@@ -1,0 +1,54 @@
+[
+  {
+    "Name": "Proofline",
+    "Cells": [
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending"
+    ],
+    "Done": 0,
+    "TP": 0,
+    "FP": 0,
+    "FN": 0,
+    "TN": 0,
+    "Precision": "—",
+    "Recall": "—",
+    "F1": "—",
+    "Latency": "—"
+  },
+  {
+    "Name": "CodeRabbit",
+    "Cells": [
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending"
+    ],
+    "Done": 0,
+    "TP": 0,
+    "FP": 0,
+    "FN": 0,
+    "TN": 0,
+    "Precision": "—",
+    "Recall": "—",
+    "F1": "—",
+    "Latency": "—"
+  }
+]

@@ -1,0 +1,27 @@
+2026-12-29T17:58:35.5136071Z
+base
+NAME         READY   STATUS    RESTARTS   AGE   IP           NODE                         NOMINATED NODE   READINESS GATES
+pod/client   1/1     Running   0          40s   10.244.0.5   kc-qa-01f874-control-plane   <none>           <none>
+pod/server   1/1     Running   0          40s   10.244.0.6   kc-qa-01f874-control-plane   <none>           <none>
+
+NAME              TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/backend   ClusterIP   10.96.2.172   <none>        80/TCP    40s   app=backend
+
+NAME                                           ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+endpointslice.discovery.k8s.io/backend-pgcrg   IPv4          80      10.244.0.6   40s
+DIRECT_OK
+Connecting to backend:80 (10.96.2.172:80)
+saving to '/dev/null'
+null                 100% |********************************|   615  0:00:00 ETA
+'/dev/null' saved
+ROUTE_OK
+Connecting to backend:80 (10.96.2.172:80)
+saving to '/dev/null'
+null                 100% |********************************|   615  0:00:00 ETA
+'/dev/null' saved
+ROUTE_OK
+Connecting to backend:80 (10.96.2.172:80)
+saving to '/dev/null'
+null                 100% |********************************|   615  0:00:00 ETA
+'/dev/null' saved
+ROUTE_OK

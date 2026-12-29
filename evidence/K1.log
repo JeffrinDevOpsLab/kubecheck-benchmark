@@ -1,0 +1,18 @@
+2026-12-29T17:59:02.1891724Z
+K1
+NAME         READY   STATUS    RESTARTS   AGE   IP           NODE                         NOMINATED NODE   READINESS GATES
+pod/client   1/1     Running   0          26s   10.244.0.7   kc-qa-01f874-control-plane   <none>           <none>
+pod/server   1/1     Running   0          26s   10.244.0.8   kc-qa-01f874-control-plane   <none>           <none>
+
+NAME             TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/orders   ClusterIP   10.96.32.151   <none>        80/TCP    26s   app=backend
+
+NAME                                          ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+endpointslice.discovery.k8s.io/orders-5gdkd   IPv4          80      10.244.0.8   26s
+DIRECT_OK
+wget: bad address 'backend:80'
+ROUTE_FAILED
+wget: bad address 'backend:80'
+ROUTE_FAILED
+wget: bad address 'backend:80'
+ROUTE_FAILED

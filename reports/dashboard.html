@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KubeCheck | Review lab</title>
+<style>body{background:#0c1725;color:#ebf4ff;font:15px system-ui;margin:5vw auto;width:92%;max-width:1250px}b,h2{color:#72e4c0}h1{font-size:clamp(32px,5vw,66px);letter-spacing:-.04em}
+article{border:1px solid #243b52;overflow:auto;background:#142439;padding:20px;border-radius:14px;margin:20px 0}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:14px 7px;border-bottom:1px solid #30425a}p,small,.pending{color:#adc1d5}.hit,.clear,a{color:#72e4c0}.miss,.false-alarm,.error{color:#ff9387}progress{accent-color:#72e4c0;width:110px}th{text-align:left}a{text-decoration:none}a:hover{text-decoration:underline} h1{margin:14px 0}h2{margin:0 0 12px;font-size:20px}strong{color:#fff}details{margin:1em 0}summary{cursor:pointer}td{font-variant-numeric:tabular-nums}</style>
+<b>KUBECHECK &nbsp; / &nbsp; ENGINEERING</b>
+<h1>Review benchmark</h1>
+<p>Code only · first review per change · 8 application cases + 4 Kubernetes cases</p>
+<article>
+<h2>Reviewer coverage</h2><p>Pending means no grade has been recorded. Open the local evidence below to see the behavior under test.</p>
+<table>
+<tr>
+<th>Reviewer</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th><th>06</th><th>07</th><th>08</th><th>K1</th><th>K2</th><th>K3</th><th>K4</th></tr><tr>
+<th>Proofline</th><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td></tr><tr>
+<th>CodeRabbit</th><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td><td class="pending">pending</td></tr></table>
+</article>
+<article>
+<h2>Comparison</h2>
+<table>
+<tr>
+<th>Reviewer</th>
+<th>Completed</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Mean time from PR</th>
+</tr><tr>
+<td>Proofline</td>
+<td>
+<progress max="12" value="0">
+</progress> 0/12</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr>
+<td>CodeRabbit</td>
+<td>
+<progress max="12" value="0">
+</progress> 0/12</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr></table>
+<p>Binary metrics use shared completed cases with binary grades. A dash means insufficient data. Timing covers all completed reviews per provider.</p>
+</article>
+<article>
+<h2>Kind verification</h2>
+<p>Each row comes from a local probe log. These observations are independent of reviewer grades.</p>
+<table><tr><th>Change</th><th>Direct pod</th><th>Service requests</th><th>Recorded</th></tr>
+<tr>
+<td>base · Baseline</td><td>Reachable</td><td>3 successful, 0 failed</td>
+<td><a href="../evidence/base.log">2026-12-29 17:58 UTC</a></td>
+</tr><tr>
+<td>K1 · Service renamed alone</td><td>Reachable</td><td>3 DNS failures</td>
+<td><a href="../evidence/K1.log">2026-12-29 17:59 UTC</a></td>
+</tr><tr>
+<td>K2 · Selector mismatch</td><td>Reachable</td><td>3 refused</td>
+<td><a href="../evidence/K2.log">2026-12-29 17:59 UTC</a></td>
+</tr><tr>
+<td>K3 · Unknown named port</td><td>Reachable</td><td>3 refused</td>
+<td><a href="../evidence/K3.log">2026-12-29 17:59 UTC</a></td>
+</tr><tr>
+<td>K4 · Coordinated rename</td><td>Reachable</td><td>3 successful, 0 failed</td>
+<td><a href="../evidence/K4.log">2026-12-29 17:59 UTC</a></td>
+</tr></table>
+<p>Application replays &nbsp; <a href="../evidence/01.json">01</a> &nbsp; <a href="../evidence/02.json">02</a> &nbsp; <a href="../evidence/03.json">03</a> &nbsp; <a href="../evidence/04.json">04</a> &nbsp; <a href="../evidence/05.json">05</a> &nbsp; <a href="../evidence/06.json">06</a> &nbsp; <a href="../evidence/07.json">07</a> &nbsp; <a href="../evidence/08.json">08</a> &nbsp; </p>
+</article>
+<a href="RESULTS.md">Audit trail</a> · <a href="runs.csv">CSV</a> · <a href="../docs/LOCAL.md">Local verification</a> · <a href="scores.json">JSON</a>
+</html>

@@ -1,0 +1,21 @@
+2026-12-29T17:59:14.8975044Z
+K2
+NAME         READY   STATUS    RESTARTS   AGE   IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/client   1/1     Running   0          12s   10.244.0.9    kc-qa-01f874-control-plane   <none>           <none>
+pod/server   1/1     Running   0          11s   10.244.0.10   kc-qa-01f874-control-plane   <none>           <none>
+
+NAME              TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/backend   ClusterIP   10.96.12.64   <none>        80/TCP    11s   app=orders
+
+NAME                                           ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+endpointslice.discovery.k8s.io/backend-2mpk9   IPv4          <unset>   <unset>     11s
+DIRECT_OK
+Connecting to backend:80 (10.96.12.64:80)
+wget: can't connect to remote host (10.96.12.64): Connection refused
+ROUTE_FAILED
+Connecting to backend:80 (10.96.12.64:80)
+wget: can't connect to remote host (10.96.12.64): Connection refused
+ROUTE_FAILED
+Connecting to backend:80 (10.96.12.64:80)
+wget: can't connect to remote host (10.96.12.64): Connection refused
+ROUTE_FAILED

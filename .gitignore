@@ -3,3 +3,12 @@ __pycache__/
 /reports.sqlite
 /reports.sqlite-*
 .DS_Store
+
+.review-inputs/
+benchmark.db
+kubecheck.exe
+.env
+*.kubeconfig
+
+/bin/
+/reports/*.db-*
