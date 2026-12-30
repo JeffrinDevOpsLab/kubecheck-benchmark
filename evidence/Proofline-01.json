@@ -1,0 +1,8 @@
+{
+  "source": "https://proofline.sh/orgs/github/jeffrindevopslab/reviews/pr/proofline-review-test/1/runs/1",
+  "first_run_excerpt": "When a page ends mid-second, the next history call from console.py silently skips remaining deliveries scheduled for that same second.",
+  "started": "2026-12-30T03:03:14+00:00",
+  "displayed_duration": "1m",
+  "finished_time_precision": "estimated from displayed duration",
+  "head": "b42257746fa78caad922340082a2a27ed00cdeb8"
+}

@@ -2,7 +2,9 @@
 
 KubeCheck compares AI pull request reviewers on eight changes to Proofline's report service and four Kubernetes routing changes. It pairs each grade with the original review, the code revision and a reproducible check.
 
-**Current status** · All eight application patches have been replayed locally. The Kind baseline and four routing changes produced the expected outcomes. External reviews and AWS deployment are pending.
+**Live results** · 21 of 24 reviews completed across 12 pull request changes. CodeRabbit completed 12 and Proofline completed nine. The hosted trial provides ten reviews. One slot is reserved for the implementation PR. Cases 05–07 are unattempted for Proofline.
+
+[Review analysis](docs/experiment-results.md) · [AWS workflow receipt](evidence/workflow-receipt.txt)
 
 [Run the benchmark](docs/START-HERE.md) · [Architecture](docs/architecture.md) · [Local evidence](docs/LOCAL.md) · [Review results](reports/RESULTS.md) · [Original challenge](docs/challenge.md)
 

@@ -1,0 +1,8 @@
+{
+  "source": "https://proofline.sh/orgs/github/jeffrindevopslab/reviews/pr/proofline-review-test/4/runs/1",
+  "first_run_excerpt": "In reports.py, deliver_due iterates with range(0, len(jobs) - batch_size + 1, batch_size), which omits the trailing slice whenever len(jobs) is not a multiple of 20.",
+  "started": "2026-12-30T03:17:54+00:00",
+  "displayed_duration": "1m",
+  "finished_time_precision": "estimated from displayed duration",
+  "head": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c"
+}

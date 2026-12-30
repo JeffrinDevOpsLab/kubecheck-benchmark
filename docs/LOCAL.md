@@ -1,6 +1,6 @@
 # Local verification | KubeCheck
 
-Proofline starter revision 44ed20be432ca5ea62f77cd7d384b829c45c9525. No external reviewer scores are inferred.
+Proofline starter revision 44ed20be432ca5ea62f77cd7d384b829c45c9525. See [review findings](experiment-results.md) for the separate live comparison.
 
 |Change|Observed behavior|Evidence|
 |---|---|---|

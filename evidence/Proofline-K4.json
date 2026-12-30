@@ -1,0 +1,8 @@
+{
+  "source": "https://proofline.sh/orgs/github/jeffrindevopslab/reviews/pr/proofline-review-test/12/runs/1",
+  "first_run_excerpt": "client.json modifies spec.containers[0].env (ENDPOINT) on a kind: Pod resource, which Kubernetes treats as immutable after creation.",
+  "started": "2026-12-30T03:18:11+00:00",
+  "displayed_duration": "2m",
+  "finished_time_precision": "estimated from displayed duration",
+  "head": "a1284baa4c8ed5d6e3121f418ca907f4574a94b7"
+}
