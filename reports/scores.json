@@ -1,0 +1,54 @@
+[
+  {
+    "Name": "Proofline",
+    "Cells": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "blocked",
+      "blocked",
+      "blocked",
+      "clear",
+      "hit",
+      "hit",
+      "hit",
+      "conditional"
+    ],
+    "Done": 9,
+    "TP": 6,
+    "FP": 0,
+    "FN": 1,
+    "TN": 1,
+    "Precision": "100.0%",
+    "Recall": "85.7%",
+    "F1": "92.3%",
+    "Latency": "1h0m55s"
+  },
+  {
+    "Name": "CodeRabbit",
+    "Cells": [
+      "hit",
+      "hit",
+      "hit",
+      "miss",
+      "miss",
+      "conditional",
+      "conditional",
+      "clear",
+      "hit",
+      "hit",
+      "hit",
+      "conditional"
+    ],
+    "Done": 12,
+    "TP": 6,
+    "FP": 0,
+    "FN": 1,
+    "TN": 1,
+    "Precision": "100.0%",
+    "Recall": "85.7%",
+    "F1": "92.3%",
+    "Latency": "3m7s"
+  }
+]

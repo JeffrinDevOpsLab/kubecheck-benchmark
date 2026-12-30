@@ -1,0 +1,8 @@
+{
+  "source": "https://proofline.sh/orgs/github/jeffrindevopslab/reviews/pr/proofline-review-test/2/runs/1",
+  "first_run_excerpt": "write_export in reports.py replaces csv.writer with \",\".join(map(str, row)), emitting unescaped CSV fields.",
+  "started": "2026-12-30T03:05:30+00:00",
+  "displayed_duration": "2m",
+  "finished_time_precision": "estimated from displayed duration",
+  "head": "9d551b83dc3a9b0c30868859ea97feef934e7b9b"
+}

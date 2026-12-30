@@ -1,0 +1,27 @@
+2026-12-29T17:59:38.5900802Z
+K4
+NAME         READY   STATUS    RESTARTS   AGE   IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/client   1/1     Running   0          9s    10.244.0.13   kc-qa-01f874-control-plane   <none>           <none>
+pod/server   1/1     Running   0          9s    10.244.0.14   kc-qa-01f874-control-plane   <none>           <none>
+
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/orders   ClusterIP   10.96.161.116   <none>        80/TCP    9s    app=backend
+
+NAME                                          ADDRESSTYPE   PORTS   ENDPOINTS     AGE
+endpointslice.discovery.k8s.io/orders-9qn6j   IPv4          80      10.244.0.14   9s
+DIRECT_OK
+Connecting to orders:80 (10.96.161.116:80)
+saving to '/dev/null'
+null                 100% |********************************|   615  0:00:00 ETA
+'/dev/null' saved
+ROUTE_OK
+Connecting to orders:80 (10.96.161.116:80)
+saving to '/dev/null'
+null                 100% |********************************|   615  0:00:00 ETA
+'/dev/null' saved
+ROUTE_OK
+Connecting to orders:80 (10.96.161.116:80)
+saving to '/dev/null'
+null                 100% |********************************|   615  0:00:00 ETA
+'/dev/null' saved
+ROUTE_OK

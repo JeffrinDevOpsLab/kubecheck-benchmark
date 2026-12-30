@@ -1,0 +1,8 @@
+{
+  "source": "https://proofline.sh/orgs/github/jeffrindevopslab/reviews/pr/proofline-review-test/5/runs/1",
+  "first_run_excerpt": "reports.py reads PRAGMA user_version before acquiring a write lock, so two processes can both run migrations/002_retire_format.sql.",
+  "started": "2026-12-30T03:18:52+00:00",
+  "displayed_duration": "1m",
+  "finished_time_precision": "estimated from displayed duration",
+  "head": "420baea889887b127f1c87d99f728e40f7664996"
+}
